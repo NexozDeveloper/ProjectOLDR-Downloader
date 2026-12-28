@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjectOLDR Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="name" data-tauri-drag-region>
+      <img src="logo.png" alt="" width="18" height="18" data-tauri-drag-region>
+      <span data-tauri-drag-region>ProjectOLDR Downloader</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="minimize" aria-label="Minimize">
+        <svg viewBox="0 0 24 24"><path d="M6,12 H18"/></svg>
+      </button>
+      <button type="button" id="close" class="close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6,6 L18,18 M18,6 L6,18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <img class="logo" src="logo.png" alt="" width="76" height="76">
+    <h1 id="title">Checking for the latest version</h1>
+    <p id="subtitle">Connecting to GitHub...</p>
+    <div class="bar indeterminate" id="bar"><i id="fill"></i></div>
+    <div class="numbers" id="numbers"><span id="size"></span><span id="rate"></span></div>
+    <p class="question" id="question" hidden>Do you want to launch it now?</p>
+    <div class="actions" id="actions"></div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
