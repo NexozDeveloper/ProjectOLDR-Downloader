@@ -1,0 +1,28 @@
+[package]
+name = "ProjectOLDR-Downloader"
+version = "1.0.0"
+description = "Downloads the latest ProjectOLDR launcher"
+authors = ["Nexoz"]
+edition = "2021"
+
+[lib]
+name = "projectoldr_downloader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+reqwest = { version = "0.12", features = ["stream", "json"] }
+futures-util = "0.3"
+sha2 = "0.10"
+tokio = { version = "1", features = ["fs", "io-util", "time"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
